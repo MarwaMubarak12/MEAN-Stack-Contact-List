@@ -1,0 +1,15 @@
+<h2>Contact List</h2>
+
+<p *ngIf="isLoading">Loading...</p>
+
+<p *ngIf="!isLoading && errorMessage">{{ errorMessage }}</p>
+
+<p *ngIf="!isLoading && contacts.length === 0">No contacts found.</p>
+
+<ul *ngIf="!isLoading && contacts.length > 0">
+  <li *ngFor="let contact of contacts">
+    <p>Name: {{ contact.name }}</p>
+    <p>Email: {{ contact.email }}</p>
+    <p>Phone: {{ contact.phone }}</p>
+  </li>
+</ul>
